@@ -347,3 +347,42 @@ if (document.body.dataset.page === "kratiseis") fortoseKratiseis();
      if (forma) { forma.addEventListener("submit", ...); }
    Μπορείτε να χρησιμοποιήσετε τις steileAitima, deixeMinima
    και fortoseKratiseis. */
+
+   /* ---------- Ακύρωση κράτησης (kratiseis.html) ---------- */
+const formaAkyrosis = document.getElementById("forma-akyrosis");
+if (formaAkyrosis) {
+  const kodikosPedio = document.getElementById("ak-kodikos");
+  const emailPedio = document.getElementById("ak-email");
+  const minimaAkyrosis = document.getElementById("minima-akyrosis");
+  let stelnetai = false;
+
+  formaAkyrosis.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (stelnetai) return;
+
+    const kodikos = kodikosPedio.value.trim().toUpperCase();
+    const email = emailPedio.value.trim();
+    deixeMinima(minimaAkyrosis, "");
+
+    sfalmaPediou(kodikosPedio, kodikos ? "" : "Συμπληρώστε τον κωδικό κράτησης.");
+    sfalmaPediou(emailPedio, email ? "" : "Συμπληρώστε το email της κράτησης.");
+    if (!kodikos) { kodikosPedio.focus(); return; }
+    if (!email) { emailPedio.focus(); return; }
+
+    stelnetai = true;
+    formaAkyrosis.setAttribute("aria-busy", "true");
+    const apantisi = await steileAitima("DELETE", "api/bookings/" + encodeURIComponent(kodikos), { email });
+    stelnetai = false;
+    formaAkyrosis.removeAttribute("aria-busy");
+
+    if (apantisi.ok) {
+      deixeMinima(minimaAkyrosis, apantisi.data.message || "Η κράτηση ακυρώθηκε.", "epitixia");
+      formaAkyrosis.reset();
+      fortoseKratiseis();
+    } else if (apantisi.server) {
+      deixeMinima(minimaAkyrosis, apantisi.data.error || "Η ακύρωση δεν ολοκληρώθηκε.", "lathos");
+    } else {
+      deixeMinima(minimaAkyrosis, "Ο server δεν απαντά, οπότε η κράτηση δεν ακυρώθηκε.", "lathos");
+    }
+  });
+}
