@@ -347,3 +347,52 @@ if (document.body.dataset.page === "kratiseis") fortoseKratiseis();
      if (forma) { forma.addEventListener("submit", ...); }
    Μπορείτε να χρησιμοποιήσετε τις steileAitima, deixeMinima
    και fortoseKratiseis. */
+const formaAllagis = document.getElementById("forma-allagis");
+if (formaAllagis) {
+  const pedioKodikou = document.getElementById("allagi-kodikos");
+  const pedioEmailAllagis = document.getElementById("allagi-email");
+  const pedioImerasAllagis = document.getElementById("allagi-imera");
+  const pedioOrasAllagis = document.getElementById("allagi-ora");
+  const minimaAllagis = document.getElementById("minima-allagis");
+
+  pedioImerasAllagis.min = simeraIso();
+
+  formaAllagis.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    deixeMinima(minimaAllagis, "");
+
+    const code = pedioKodikou.value.trim();
+    const email = pedioEmailAllagis.value.trim();
+    const date = pedioImerasAllagis.value;
+    const time = pedioOrasAllagis.value;
+
+    const lathosKodikou = code ? "" : "Συμπληρώστε τον κωδικό κράτησης.";
+    const lathosEmail = !email
+      ? "Συμπληρώστε email."
+      : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Το email δεν είναι έγκυρο, π.χ. it2xxxx@hua.gr.");
+    const lathosImeras = elegxosImeras(date);
+    sfalmaPediou(pedioKodikou, lathosKodikou);
+    sfalmaPediou(pedioEmailAllagis, lathosEmail);
+    sfalmaPediou(pedioImerasAllagis, lathosImeras);
+    if (lathosKodikou) { pedioKodikou.focus(); return; }
+    if (lathosEmail) { pedioEmailAllagis.focus(); return; }
+    if (lathosImeras) { pedioImerasAllagis.focus(); return; }
+
+    const apantisi = await steileAitima(
+      "PUT",
+      "api/bookings/" + encodeURIComponent(code),
+      { email, date, time }
+    );
+
+    if (apantisi.ok) {
+      deixeMinima(minimaAllagis, apantisi.data.message || "Η κράτηση άλλαξε.", "epitixia");
+      fortoseKratiseis(); // ανανέωση του πίνακα
+    } else if (apantisi.server) {
+      // 400, 403, 404 ή 409: το μήνυμα του server
+      deixeMinima(minimaAllagis, apantisi.data.error || "Κάτι πήγε στραβά.", "lathos");
+    } else {
+      deixeEpideixi();
+      deixeMinima(minimaAllagis, "Λειτουργία επίδειξης: η αλλαγή δεν αποθηκεύτηκε.");
+    }
+  });
+}
