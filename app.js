@@ -348,32 +348,92 @@ if (document.body.dataset.page === "kratiseis") fortoseKratiseis();
    Μπορείτε να χρησιμοποιήσετε τις steileAitima, deixeMinima
    και fortoseKratiseis. */
 
-   /* ---------- Ακύρωση κράτησης (kratiseis.html) ---------- */
+// Αλλαγή ημέρας/ώρας κράτησης (kratiseis.html)
+const formaAllagis = document.getElementById("forma-allagis");
+if (formaAllagis) {
+  const pedioKodikou = document.getElementById("allagi-kodikos");
+  const pedioEmailAllagis = document.getElementById("allagi-email");
+  const pedioImerasAllagis = document.getElementById("allagi-imera");
+  const pedioOrasAllagis = document.getElementById("allagi-ora");
+  const minimaAllagis = document.getElementById("minima-allagis");
+  let stelnetaiAllagi = false;
+
+  pedioImerasAllagis.min = simeraIso();
+  formaAllagis.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (stelnetaiAllagi) return;
+    deixeMinima(minimaAllagis, "");
+
+    const code = pedioKodikou.value.trim().toUpperCase();
+    const email = pedioEmailAllagis.value.trim();
+    const date = pedioImerasAllagis.value;
+    const time = pedioOrasAllagis.value;
+    const lathosKodikou = code ? "" : "Συμπληρώστε τον κωδικό κράτησης.";
+    const lathosEmail = !email
+      ? "Συμπληρώστε email."
+      : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Το email δεν είναι έγκυρο, π.χ. it2xxxx@hua.gr.");
+    const lathosImeras = elegxosImeras(date);
+    sfalmaPediou(pedioKodikou, lathosKodikou);
+    sfalmaPediou(pedioEmailAllagis, lathosEmail);
+    sfalmaPediou(pedioImerasAllagis, lathosImeras);
+    if (lathosKodikou) { pedioKodikou.focus(); return; }
+    if (lathosEmail) { pedioEmailAllagis.focus(); return; }
+    if (lathosImeras) { pedioImerasAllagis.focus(); return; }
+
+    stelnetaiAllagi = true;
+    formaAllagis.setAttribute("aria-busy", "true");
+    let apantisi;
+    try {
+      apantisi = await steileAitima("PUT", "api/bookings/" + encodeURIComponent(code), { email, date, time });
+    } finally {
+      stelnetaiAllagi = false;
+      formaAllagis.removeAttribute("aria-busy");
+    }
+    if (apantisi.ok) {
+      deixeMinima(minimaAllagis, apantisi.data.message || "Η κράτηση άλλαξε.", "epitixia");
+      fortoseKratiseis();
+    } else if (apantisi.server) {
+      deixeMinima(minimaAllagis, apantisi.data.error || "Κάτι πήγε στραβά.", "lathos");
+    } else {
+      deixeEpideixi();
+      deixeMinima(minimaAllagis, "Λειτουργία επίδειξης: η αλλαγή δεν αποθηκεύτηκε.", "lathos");
+    }
+  });
+}
+
+// Ακύρωση κράτησης (kratiseis.html)
 const formaAkyrosis = document.getElementById("forma-akyrosis");
 if (formaAkyrosis) {
   const kodikosPedio = document.getElementById("ak-kodikos");
   const emailPedio = document.getElementById("ak-email");
   const minimaAkyrosis = document.getElementById("minima-akyrosis");
-  let stelnetai = false;
+  let stelnetaiAkyrosi = false;
 
   formaAkyrosis.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (stelnetai) return;
+    if (stelnetaiAkyrosi) return;
+    deixeMinima(minimaAkyrosis, "");
 
     const kodikos = kodikosPedio.value.trim().toUpperCase();
     const email = emailPedio.value.trim();
-    deixeMinima(minimaAkyrosis, "");
+    const lathosKodikou = kodikos ? "" : "Συμπληρώστε τον κωδικό κράτησης.";
+    const lathosEmail = !email
+      ? "Συμπληρώστε το email της κράτησης."
+      : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Το email δεν είναι έγκυρο.");
+    sfalmaPediou(kodikosPedio, lathosKodikou);
+    sfalmaPediou(emailPedio, lathosEmail);
+    if (lathosKodikou) { kodikosPedio.focus(); return; }
+    if (lathosEmail) { emailPedio.focus(); return; }
 
-    sfalmaPediou(kodikosPedio, kodikos ? "" : "Συμπληρώστε τον κωδικό κράτησης.");
-    sfalmaPediou(emailPedio, email ? "" : "Συμπληρώστε το email της κράτησης.");
-    if (!kodikos) { kodikosPedio.focus(); return; }
-    if (!email) { emailPedio.focus(); return; }
-
-    stelnetai = true;
+    stelnetaiAkyrosi = true;
     formaAkyrosis.setAttribute("aria-busy", "true");
-    const apantisi = await steileAitima("DELETE", "api/bookings/" + encodeURIComponent(kodikos), { email });
-    stelnetai = false;
-    formaAkyrosis.removeAttribute("aria-busy");
+    let apantisi;
+    try {
+      apantisi = await steileAitima("DELETE", "api/bookings/" + encodeURIComponent(kodikos), { email });
+    } finally {
+      stelnetaiAkyrosi = false;
+      formaAkyrosis.removeAttribute("aria-busy");
+    }
 
     if (apantisi.ok) {
       deixeMinima(minimaAkyrosis, apantisi.data.message || "Η κράτηση ακυρώθηκε.", "epitixia");
