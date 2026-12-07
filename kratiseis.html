@@ -46,6 +46,27 @@
       <p id="minima-pinaka" class="minima" role="status"></p>
     </section>
 
+        <section class="panel" aria-labelledby="akyrosi-titlos">
+      <h2 id="akyrosi-titlos">Ακύρωση κράτησης</h2>
+      <form id="forma-akyrosis" novalidate>
+        <div class="pedio">
+          <label for="ak-kodikos">Κωδικός κράτησης</label>
+          <input type="text" id="ak-kodikos" name="kodikos" autocomplete="off"
+                 aria-describedby="ak-kodikos-boithia ak-kodikos-sfalma">
+          <p id="ak-kodikos-boithia" class="ypotitlos">Παράδειγμα: ΚΡ-4821 (με ελληνικά γράμματα)</p>
+          <p id="ak-kodikos-sfalma" class="sfalma"></p>
+        </div>
+        <div class="pedio">
+          <label for="ak-email">Email της κράτησης</label>
+          <input type="email" id="ak-email" name="email" autocomplete="email"
+                 aria-describedby="ak-email-sfalma">
+          <p id="ak-email-sfalma" class="sfalma"></p>
+        </div>
+        <button type="submit" class="koumpi">Ακύρωση κράτησης</button>
+      </form>
+      <p id="minima-akyrosis" class="minima" role="status"></p>
+    </section>
+
   </main>
 
   <footer class="ypo">
