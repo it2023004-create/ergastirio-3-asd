@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "bookings.db"
 
 # Τα μόνα αρχεία που επιτρέπεται να δει ο browser. Όχι server.py, όχι bookings.db.
-PUBLIC_FILES = {"index.html", "kratisi.html", "kratiseis.html", "style.css", "app.js"}
+PUBLIC_FILES = {"index.html", "login.html", "register.html", "kratisi.html", "kratiseis.html", "style.css", "account.js", "app.js"}
 
 # ---------- Αίθουσες (ίδιες με τη λίστα AITHOUSES στο app.js) ----------
 
