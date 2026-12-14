@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Εγγραφή – Κρατήσεις αιθουσών μελέτης</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="register">
+  <a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="kefalida">
+    <div class="periektis kefalida-plegma">
+      <a class="logotypo" href="index.html">Κρατήσεις αιθουσών μελέτης</a>
+      <nav aria-label="Κύρια πλοήγηση">
+        <ul>
+          <li><a href="index.html">Αναζήτηση</a></li>
+          <li><a href="kratiseis.html">Οι κρατήσεις μου</a></li>
+          <li id="account"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="kyrio" class="periektis">
+    <h1>Εγγραφή</h1>
+    <p class="ypotitlos">Δημιουργήστε λογαριασμό για να κάνετε κρατήσεις.</p>
+
+    <section class="panel" aria-label="Στοιχεία εγγραφής">
+      <form id="forma-eggrafis" novalidate>
+        <div class="pedio">
+          <label for="onoma">Ονοματεπώνυμο</label>
+          <input type="text" id="onoma" name="name" autocomplete="name" maxlength="100" required aria-describedby="onoma-sfalma">
+          <p id="onoma-sfalma" class="sfalma-pediou"></p>
+        </div>
+        <div class="pedio">
+          <label for="email">Ιδρυματικό email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-sfalma">
+          <p id="email-sfalma" class="sfalma-pediou"></p>
+        </div>
+        <div class="pedio">
+          <label for="kodikos">Κωδικός</label>
+          <input type="password" id="kodikos" name="password" autocomplete="new-password" required aria-describedby="kodikos-ypodeixi kodikos-sfalma">
+          <p id="kodikos-ypodeixi" class="ypotitlos">Τουλάχιστον 8 χαρακτήρες.</p>
+          <p id="kodikos-sfalma" class="sfalma-pediou"></p>
+        </div>
+        <p id="minima-server" class="sfalma-pediou" role="alert"></p>
+        <button type="submit" class="koumpi">Εγγραφή</button>
+      </form>
+      <p>Έχετε ήδη λογαριασμό; <a id="link-syndesis" href="login.html">Σύνδεση</a></p>
+    </section>
+  </main>
+
+  <footer class="ypo">
+    <div class="periektis">
+      <p>Φοιτητική εργασία, δεν είναι επίσημη υπηρεσία της βιβλιοθήκης.</p>
+    </div>
+  </footer>
+
+  <script src="account.js"></script>
+</body>
+</html>
